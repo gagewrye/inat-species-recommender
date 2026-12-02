@@ -1,23 +1,34 @@
 # What will this naturalist see next?
 
-CSE 158/258 Assignment 2. Given everything someone has recorded on iNaturalist in San Diego County so far in 2024, rank the species they haven't recorded yet, then check which ones they actually record in the next three months.
+CSE 158/258 Assignment 2. For every iNaturalist observer in San Diego County, using only what they recorded before October 2024, we make two separate predictions:
 
-![Recall@10 on the Oct–Dec 2024 test split](assets/results.png)
+1. **Likely next:** the 10 new species they are most likely to record in Oct–Dec.
+2. **Discover:** 5 species near them, in season and close to their interests, that observers tend to overlook. People log large, colourful species and skip drab, common ones, so a recommender trained on their logs would repeat that bias.
 
-## Results (1,781 test users, Oct–Dec 2024, full ranking over 5,773 species)
+![Species heavy observers find but casual observers skip](assets/bias.png)
 
-| Model | Recall@10 | Hit@10 | AUC |
+## Results (test: Oct–Dec 2024, full ranking, history before October only)
+
+**Likely next (1,781 users)**
+
+| Model | Recall@10 | AUC |
+|---|---|---|
+| Popularity | .042 | .891 |
+| BPR-MF | .074 | .915 |
+| Recent popularity (last 30 days) | .076 | .884 |
+| **LR ranker (CF + recency + place + group)** | **.117** | **.914** |
+
+**Discover (1,006 users who recorded an overlooked species)**
+
+| Ordering of overlooked species near you | Overlooked Recall@5 | In user's main group | Distinct species |
 |---|---|---|---|
-| Popularity | .042 | .172 | .891 |
-| Item cosine | .066 | .227 | .869 |
-| BPR-MF | .074 | .263 | .915 |
-| Recent popularity (last 30 days) | .076 | .240 | .884 |
-| **LR ranker (CF + recency + geo + group)** | **.117** | **.340** | **.914** |
+| Random | .022 | 32% | 382 |
+| Most overlooked first | .021 | 22% | 106 |
+| Predictive LR ranker | .107 | 59% | 256 |
+| **Similarity to your history (Discover)** | **.085** | **75%** | **288** |
 
-- **Time matters most.** Recent popularity alone ties BPR, and adding recency to the CF features is the largest single gain (+.030, paired bootstrap).
-- **Place adds nothing** once collaborative filtering is in the model. Group affinity adds a small, reliable gain.
-- The ranker is the best model in every month from April to December. Its accuracy drops 59% when each list is scored against another user's targets (shuffle test), so the gain is personal.
-- Negative results: hard negatives and gradient boosting both do worse than the plain linear ranker.
+- Knowing what's in season matters most for "likely next". Place adds nothing once collaborative filtering is in the model.
+- Being overlooked isn't enough on its own; similarity to what the user already logs is what makes Discover work. The predictive ranker finds a few more of these species but is less on-topic and suggests more popular ones.
 
 ## Files
 
