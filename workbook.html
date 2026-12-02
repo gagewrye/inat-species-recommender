@@ -7796,80 +7796,50 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b16f232">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6e01662">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="What-will-this-naturalist-see-next?-Recommending-species-to-iNaturalist-observers">What will this naturalist see next? Recommending species to iNaturalist observers<a class="anchor-link" href="#What-will-this-naturalist-see-next?-Recommending-species-to-iNaturalist-observers">¶</a></h1><p>For every iNaturalist observer in San Diego County, using only what they recorded before October 2024, I make two separate predictions:</p>
+<h1 id="What-will-this-naturalist-see-next?-Recommending-species-on-iNaturalist">What will this naturalist see next? Recommending species on iNaturalist<a class="anchor-link" href="#What-will-this-naturalist-see-next?-Recommending-species-on-iNaturalist">¶</a></h1><p>For each iNaturalist observer in San Diego County, using only what they logged before October 2024, I predict:</p>
 <ol>
-<li>Likely next: the 10 new species they are most likely to record in Oct–Dec 2024. This is the main task.</li>
-<li>Discover: 5 species near them, in season and close to their interests, that observers tend to overlook (§3.8, §4.7).</li>
+<li><strong>Likely next:</strong> the 10 new species they're most likely to record in Oct–Dec.</li>
+<li><strong>Discover:</strong> 5 species near them, in season and close to their interests, that casual observers tend to skip.</li>
 </ol>
-<h2 id="How-to-follow-along">How to follow along<a class="anchor-link" href="#How-to-follow-along">¶</a></h2><p>The video follows this notebook top to bottom. Headings give the matching slide numbers. The table maps each rubric item to where it's covered.</p>
+<h2 id="How-to-follow-along">How to follow along<a class="anchor-link" href="#How-to-follow-along">¶</a></h2><p>The video follows this notebook top to bottom; headings give slide numbers.</p>
 <table>
 <thead>
 <tr>
-<th>Rubric criterion</th>
+<th>Rubric</th>
 <th>Notebook</th>
 <th>Slides</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>1. Predictive task:</strong> the task, how it is evaluated, baselines, validity</td>
+<td>1. Predictive task</td>
 <td>§1</td>
 <td>4–5</td>
 </tr>
 <tr>
-<td><strong>2. Data, context:</strong> where the data come from, how they were collected</td>
-<td>§2.1</td>
-<td>6</td>
+<td>2. Data: context, processing, EDA</td>
+<td>§2</td>
+<td>6–9</td>
 </tr>
 <tr>
-<td><strong>2. Data, discussion:</strong> how the data were processed</td>
-<td>§2.2</td>
-<td>6</td>
+<td>3. Modeling: formulation, trade-offs, code</td>
+<td>§3</td>
+<td>10–13</td>
 </tr>
 <tr>
-<td><strong>2. Data, code:</strong> exploratory tables, plots, statistics</td>
-<td>§2.3–§2.6</td>
-<td>7–9</td>
+<td>4. Evaluation: metrics, baselines, results</td>
+<td>§4 (metric code in §3.6)</td>
+<td>14–19</td>
 </tr>
 <tr>
-<td><strong>3. Modeling, context:</strong> inputs, outputs, what is optimised</td>
-<td>§3.1</td>
-<td>10</td>
-</tr>
-<tr>
-<td><strong>3. Modeling, discussion:</strong> model choices and trade-offs</td>
-<td>§3.2, §3.8</td>
-<td>11, 13</td>
-</tr>
-<tr>
-<td><strong>3. Modeling, code:</strong> implementation walkthrough</td>
-<td>§3.3–§3.8</td>
-<td>11–13</td>
-</tr>
-<tr>
-<td><strong>4. Evaluation, context:</strong> why these metrics</td>
-<td>§4.1 (protocol code in §3.6), §4.3</td>
-<td>14, 16</td>
-</tr>
-<tr>
-<td><strong>4. Evaluation, discussion:</strong> baselines, and showing my models beat them</td>
-<td>§4.2, §4.4, §4.7</td>
-<td>15, 17, 19</td>
-</tr>
-<tr>
-<td><strong>4. Evaluation, code:</strong> tables, plots, statistics, robustness checks</td>
-<td>§4.2–§4.7</td>
-<td>15–19</td>
-</tr>
-<tr>
-<td><strong>5. Related work:</strong> prior use of the data, prior approaches, how my results compare</td>
-<td>§5, §5.1</td>
+<td>5. Related work</td>
+<td>§5</td>
 <td>20–21</td>
 </tr>
 <tr>
@@ -7880,59 +7850,51 @@ a.anchor-link {
 </tbody>
 </table>
 <blockquote>
-<p><strong>To run:</strong> put <code>sandiego_2024_research.csv</code> (pulled with <code>pull_inat_place.py</code>, see §2.1) next to this notebook and <em>Run All</em>. The whole notebook takes about 3 minutes on a laptop.</p>
+<p><strong>To run:</strong> put <code>sandiego_2024_research.csv</code> (from <code>pull_inat_place.py</code>) next to this notebook and Run All (~4 min).</p>
 </blockquote>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7dfc9e7a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e74315dd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-Predictive-task-(slides-4%E2%80%935)">1. Predictive task (slides 4–5)<a class="anchor-link" href="#1.-Predictive-task-(slides-4%E2%80%935)">¶</a></h2><p><em>Rubric 1: task, evaluation, baselines, validity.</em></p>
-<p><strong>Task.</strong> For each observer, rank every species they haven't recorded yet. A good ranking puts the species they go on to record near the top.</p>
-<p><strong>Split.</strong> Every observation has a date, so I split by time instead of using leave-one-out:</p>
+<h2 id="1.-Predictive-task-(slides-4%E2%80%935)">1. Predictive task (slides 4–5)<a class="anchor-link" href="#1.-Predictive-task-(slides-4%E2%80%935)">¶</a></h2><p><strong>Task.</strong> Rank every species a user hasn't recorded yet; the ones they record next should be near the top.</p>
+<p><strong>Split by time</strong>, not leave-one-out (§4.3 shows why):</p>
 <table>
 <thead>
 <tr>
 <th>Split</th>
-<th>History (model input)</th>
-<th>Target window</th>
+<th>History</th>
+<th>Targets</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Validation</td>
-<td>Jan 1 – Jun 30, 2024</td>
-<td>Jul 1 – Sep 30</td>
+<td>Jan–Jun 2024</td>
+<td>Jul–Sep</td>
 </tr>
 <tr>
 <td>Test</td>
-<td>Jan 1 – Sep 30, 2024</td>
-<td>Oct 1 – Dec 31</td>
+<td>Jan–Sep 2024</td>
+<td>Oct–Dec</td>
 </tr>
 </tbody>
 </table>
-<p>A user's targets are the species they record in the target window that aren't in their history. Repeat sightings don't count, since recommending something they already logged is useless. A user is evaluated if they have at least 3 observations in the history and at least one new species in the window.</p>
-<p>All tuning (BPR epochs, the ranker's weights) uses the validation split. The test window is used once.</p>
-<p><strong>Metrics</strong>, computed per user over a full ranking of every unobserved species, then averaged:</p>
-<ul>
-<li>Recall@10: share of the user's new species in their top 10, divided by min(#targets, 10) so a perfect list scores 1.</li>
-<li>Hit@10: whether the top 10 contains at least one of them.</li>
-<li>NDCG@10: Recall@10 that also rewards putting hits higher.</li>
-<li>AUC: probability a target species is ranked above a random unobserved one. Covers the whole ranking.</li>
-</ul>
-<p><strong>Baselines.</strong> Random; popularity (most distinct observers so far); item-to-item Jaccard and item cosine; BPR-MF. These are the course models. I add recent popularity (most observers in the 30 days before the cutoff) as a simple time-aware baseline. It turns out to be a strong one.</p>
-<p><strong>My model</strong> is a logistic-regression ranker over the baseline scores plus location (local popularity in the user's grid cells) and taxonomic group (the user's share of plants, birds, insects …). I add feature groups one at a time to see what each contributes, and compare against a gradient-boosted ranker.</p>
-<p><strong>Second prediction: Discover.</strong> A model trained on what people log will also learn what people like to log, and iNaturalist users over-report large, colourful and rare species [3]. So each user also gets a separate list of 5 species they're probably overlooking: present near them and in season, rarely logged by casual observers, and similar to what they already record. It has its own target (overlooked species the user goes on to record), its own baselines (random, most overlooked first, the predictive ranker) and three beyond-accuracy measures (relevance, coverage, popularity). Defined in §3.8, evaluated in §4.7.</p>
-<p><strong>Validity.</strong> Bootstrap 95% CIs over users; paired bootstrap tests for each ablation step; a re-test with a cutoff at every month (§4.5); results by user activity; and a shuffle test, which scores each user's list against another user's targets. A personalised model should fall apart under the shuffle test.</p>
+<p>Targets are species new to the user; repeat sightings don't count. Users need ≥3 history observations and ≥1 new species. All tuning uses validation; test is used once.</p>
+<p><strong>Metrics</strong> (per user, full ranking, averaged): Recall@10 (main), Hit@10, NDCG@10, AUC.</p>
+<p><strong>Baselines:</strong> random, popularity, item Jaccard, item cosine, BPR-MF (course models), plus recent popularity (most observers in the last 30 days).</p>
+<p><strong>My model:</strong> a logistic-regression ranker over the baseline scores plus location and taxonomic-group features. A gradient-boosted ranker is the nonlinear comparison.</p>
+<p><strong>Discover</strong> is a second prediction with its own target (overlooked species the user goes on to record) and baselines (§3.8, §4.7). It exists because people over-log large, colourful species [3], and a model trained on logs repeats that.</p>
+<p><strong>Validity:</strong> bootstrap 95% CIs, paired tests, a re-test at every monthly cutoff (§4.5), results by activity, and a shuffle test (§4.6).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c4d9fac1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4daad8a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7976,37 +7938,29 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b9633415">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f73909c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Data-(slides-6%E2%80%939)">2. Data (slides 6–9)<a class="anchor-link" href="#2.-Data-(slides-6%E2%80%939)">¶</a></h2><p><em>Rubric 2: context, processing, exploratory analysis.</em></p>
-<h3 id="2.1-Context-(slide-6)">2.1 Context (slide 6)<a class="anchor-link" href="#2.1-Context-(slide-6)">¶</a></h3><p><a href="https://www.inaturalist.org">iNaturalist</a> is a citizen-science platform run by a nonprofit: people upload photos or sounds of organisms, and the community identifies them. An observation becomes research grade when it has a date, location and photo and more than two-thirds of identifiers agree on the species; research-grade records are shared with GBIF and used in biodiversity research.</p>
-<p>I pulled every research-grade observation in San Diego County made in 2024 from the public iNaturalist API (<code>/v1/observations</code>, place = San Diego County, paged by observation id; script <code>pull_inat_place.py</code> in the repo). Each row has the observer, the taxon, the date observed, coordinates, and whether the location is obscured (for sensitive species or by user choice).</p>
-<p>iNaturalist data is mostly used for species distribution modelling and biodiversity monitoring. It's opportunistic: people record what they happen to see and find interesting, so it reflects observer behaviour as much as where species live. Ecologists correct for that. Here it's what I'm trying to predict.</p>
-<p>Limitations: one county and one year; research-grade only, so unidentified or disputed observations are missing and easy-to-identify species are over-represented; obscured coordinates are randomised within about 0.2°.</p>
+<h2 id="2.-Data-(slides-6%E2%80%939)">2. Data (slides 6–9)<a class="anchor-link" href="#2.-Data-(slides-6%E2%80%939)">¶</a></h2><h3 id="2.1-Context-(slide-6)">2.1 Context (slide 6)<a class="anchor-link" href="#2.1-Context-(slide-6)">¶</a></h3><p>Every research-grade iNaturalist observation in San Diego County in 2024, pulled from the public API (<code>pull_inat_place.py</code>). Research grade = photo, date, place, and &gt;2/3 community agreement on the species. iNaturalist data is mostly used for biodiversity research. It's opportunistic: people log what they notice, which ecologists correct for and which I'm trying to predict.</p>
+<p>Limitations: one county, one year; research-grade only; ~6% of coordinates are obscured.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d534c533">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b5578ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="2.2-Loading-and-processing-(slide-6)">2.2 Loading and processing (slide 6)<a class="anchor-link" href="#2.2-Loading-and-processing-(slide-6)">¶</a></h3><ul>
-<li>Subspecies, varieties and forms are rolled up to their species (<code>"Genus species ssp."</code> → <code>"Genus species"</code>), so two subspecies of the same plant aren't two new species.</li>
-<li>Observations identified only to genus or higher (1,101, about 0.3%) are dropped. They aren't a specific species to recommend.</li>
-<li>Coordinates are binned into 0.05° grid cells (about 5.5 km) for the location features.</li>
-<li>Every row has a date and coordinates; nothing else needed cleaning.</li>
-</ul>
+<h3 id="2.2-Loading-and-processing-(slide-6)">2.2 Loading and processing (slide 6)<a class="anchor-link" href="#2.2-Loading-and-processing-(slide-6)">¶</a></h3><p>Subspecies and varieties roll up to species; 1,101 observations identified above species level (0.3%) are dropped; coordinates are binned into 0.05° (~5.5 km) cells.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9cc5fcab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c59167f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8151,17 +8105,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7a02be18">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1240e48">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="2.3-Exploratory-analysis:-who-observes,-and-how-much-(slide-7)">2.3 Exploratory analysis: who observes, and how much (slide 7)<a class="anchor-link" href="#2.3-Exploratory-analysis:-who-observes,-and-how-much-(slide-7)">¶</a></h3>
+<h3 id="2.3-Who-observes,-and-how-much-(slide-7)">2.3 Who observes, and how much (slide 7)<a class="anchor-link" href="#2.3-Who-observes,-and-how-much-(slide-7)">¶</a></h3>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b964bf73">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=86ac1342">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8274,28 +8228,28 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0d145340">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2f4463bd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Half of observers record 3 or fewer observations, and the top 1% contribute over half the data. Most users have very little history, which favours simple, well-regularised signals, so I report results by activity level (§4.6). Species popularity is also very skewed, so popularity baselines will be hard to beat.</p>
+<p>Median user: 3 observations; the top 1% make over half the data. Most users have little history, so I report results by activity (§4.6), and popularity will be a strong baseline.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=979b3dcc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=83fb06ed">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="2.4-Exploratory-analysis:-place-and-taxonomic-focus-(slide-7)">2.4 Exploratory analysis: place and taxonomic focus (slide 7)<a class="anchor-link" href="#2.4-Exploratory-analysis:-place-and-taxonomic-focus-(slide-7)">¶</a></h3>
+<h3 id="2.4-Place-and-taxonomic-focus-(slide-7)">2.4 Place and taxonomic focus (slide 7)<a class="anchor-link" href="#2.4-Place-and-taxonomic-focus-(slide-7)">¶</a></h3>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f4b3bb0a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=18d7fa6b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8404,28 +8358,28 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7299ce29">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ee834f8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Users have home patches and specialities (birders vs. plant people). That suggests two features: local popularity (what's commonly seen in the cells this user visits) and group affinity (how much of the user's history is in a species' group). Collaborative filtering may already capture both, since birders co-observe birds; §4.4 tests whether they add anything.</p>
+<p>Active users stick to a few cells and one group (birders vs. plant people). That motivates a location feature and a group feature; §4.4 tests whether they add anything beyond CF.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=acb5f26b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=251cd7a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="2.5-Exploratory-analysis:-time-(slide-8)">2.5 Exploratory analysis: time (slide 8)<a class="anchor-link" href="#2.5-Exploratory-analysis:-time-(slide-8)">¶</a></h3><p>What people see depends on the season, which is the main reason to split by time. The spring wildflower bloom dominates March to May; migrating birds peak in spring and fall.</p>
+<h3 id="2.5-Time-(slide-8)">2.5 Time (slide 8)<a class="anchor-link" href="#2.5-Time-(slide-8)">¶</a></h3>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=39f94182">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b2c42624">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8477,28 +8431,28 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51bba308">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e321315">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Observation volume more than doubles in spring, and plant observations roughly quadruple from January to April. A typical common species has far more of its records in its busiest month than a year-round species would. A model that knows what's being seen right now should beat one that only knows what's popular overall, which is why I add the recent-popularity baseline and the recency features.</p>
+<p>The spring bloom roughly quadruples plant observations from January to April, and a typical common species has 28% of its records in one month. So what's seen right now should beat what's popular overall, which motivates the recency features.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=91bfb580">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8f88d55e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="2.6-Exploratory-analysis:-what-gets-logged,-and-by-whom-(slide-9)">2.6 Exploratory analysis: what gets logged, and by whom (slide 9)<a class="anchor-link" href="#2.6-Exploratory-analysis:-what-gets-logged,-and-by-whom-(slide-9)">¶</a></h3><p>Heavy observers (200+ observations in the year) log almost everything they find; casual observers (3–49) log what catches their eye. Comparing the two shows which species are common enough to find but tend to be skipped.</p>
+<h3 id="2.6-What-gets-logged,-and-by-whom-(slide-9)">2.6 What gets logged, and by whom (slide 9)<a class="anchor-link" href="#2.6-What-gets-logged,-and-by-whom-(slide-9)">¶</a></h3><p>Heavy observers (200+ records) log nearly everything; casual ones (3–49) log what catches their eye.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=20870835">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3426517e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8610,35 +8564,33 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11e24a81">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=44fe835c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The skipped species include small, drab birds (Savannah sparrow, common yellowthroat, ash-throated flycatcher) and small wildflowers (strigose lotus, California croton). The species everyone logs are conspicuous: western fence lizard, lined shore crab, western gull, Brandt's cormorant, lemonade berry, California buckwheat. This is the logging bias Stoudt et al. [3] found comparing iNaturalist with eBird, measured within this dataset. The Discover list (§3.8) is built on it.</p>
+<p>Skipped by casual observers: small drab birds and small wildflowers. Logged by everyone: fence lizards, gulls, big coastal shrubs. This is the bias Stoudt et al. [3] found, and the basis for Discover (§3.8).</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f045a67">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3a45a4f8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Modeling-(slides-10%E2%80%9313)">3. Modeling (slides 10–13)<a class="anchor-link" href="#3.-Modeling-(slides-10%E2%80%9313)">¶</a></h2><p><em>Rubric 3: formulation, model choices and trade-offs, code.</em></p>
-<h3 id="3.1-Formulation-(slide-10)">3.1 Formulation (slide 10)<a class="anchor-link" href="#3.1-Formulation-(slide-10)">¶</a></h3><ul>
-<li>Input: the user's history before the cutoff (set of observed species $I_u$, plus where and when), and everyone else's history.</li>
-<li>Output: a score $s(u, i)$ for every species $i \notin I_u$; sort to get the top 10.</li>
-<li>Optimised: rank species the user will newly observe above those they won't, a pairwise / AUC-style objective (BPR) or a pointwise logistic loss on (user, species) pairs (my ranker).</li>
+<h2 id="3.-Modeling-(slides-10%E2%80%9313)">3. Modeling (slides 10–13)<a class="anchor-link" href="#3.-Modeling-(slides-10%E2%80%9313)">¶</a></h2><h3 id="3.1-Formulation-(slide-10)">3.1 Formulation (slide 10)<a class="anchor-link" href="#3.1-Formulation-(slide-10)">¶</a></h3><ul>
+<li>Input: the user's history before the cutoff (species, where, when), plus everyone else's.</li>
+<li>Output: a score s(u, i) for every unrecorded species; the top 10 is the list.</li>
+<li>Optimised: rank future new species above the rest (pairwise loss for BPR, logistic loss on sampled pairs for my ranker).</li>
 </ul>
-<p><strong>Implicit feedback.</strong> Only positives exist. An unrecorded species might be absent, unnoticed, or just not photographed. I treat unrecorded as probably negative, as is standard for implicit feedback.</p>
-<p><strong>Ruled out.</strong> Sequence models (e.g. SASRec) need a sequence to learn from, and the median user has 3 observations.</p>
+<p>Only positives exist, so unrecorded = probably negative. Sequence models are out: the median user has 3 observations.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4434c111">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a049b23a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8759,18 +8711,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0eac6754">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b76852d6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>About 1,800 users are evaluated in each split, with a median of 3 new species each. A minority of window observations are of species nobody had recorded before the cutoff; no model can recommend those, which caps achievable recall slightly below 1.</p>
+<p>~1,800 users are evaluated per split, median 3 new species each. At most 2% of window observations are species nobody had seen before the cutoff, so achievable recall is just under 1.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25b5d07c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59e45bfc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8788,64 +8740,64 @@ a.anchor-link {
 <tbody>
 <tr>
 <td>Popularity</td>
-<td># distinct observers so far</td>
-<td>trivial; strong under heavy-tailed popularity</td>
-<td>same list for everyone; blind to season</td>
+<td># observers so far</td>
+<td>simple, strong</td>
+<td>same for everyone; no season</td>
 </tr>
 <tr>
 <td>Recent popularity</td>
-<td># observers in the last 30 days</td>
-<td>captures season (blooms, migration)</td>
-<td>still not personal</td>
+<td># observers, last 30 days</td>
+<td>knows the season</td>
+<td>not personal</td>
 </tr>
 <tr>
-<td>Item Jaccard</td>
-<td>max Jaccard to any observed species</td>
-<td>interpretable ("because you saw X")</td>
-<td>uses one species at a time</td>
+<td>Item Jaccard [4]</td>
+<td>max Jaccard to a seen species</td>
+<td>explainable</td>
+<td>one species at a time</td>
 </tr>
 <tr>
-<td>Item cosine</td>
-<td>Σ cosine to all observed species</td>
-<td>whole history; one matrix product</td>
+<td>Item cosine [4]</td>
+<td>Σ cosine to seen species</td>
+<td>whole history, one matmul</td>
 <td>favours popular species</td>
 </tr>
 <tr>
-<td>BPR-MF</td>
+<td>BPR-MF [5]</td>
 <td>$\beta_i + \gamma_u \cdot \gamma_i$</td>
-<td>learns smooth tastes; optimises AUC directly</td>
-<td>needs tuning; weak for light users; no time</td>
+<td>learns tastes; optimises AUC</td>
+<td>weak for light users; no time</td>
 </tr>
 <tr>
 <td><strong>LR ranker (mine)</strong></td>
-<td>learned weighted sum of the above + geo + group features</td>
-<td>each feature's value can be tested directly; cheap</td>
-<td>linear; needs held-out training data</td>
+<td>learned mix + location + group</td>
+<td>tests each feature</td>
+<td>linear; needs held-out data</td>
 </tr>
 <tr>
-<td>Gradient-boosted ranker</td>
-<td>trees over the same features</td>
-<td>nonlinear interactions</td>
-<td>less interpretable; can overfit the validation season</td>
+<td>GBM ranker</td>
+<td>trees on the same features</td>
+<td>nonlinear</td>
+<td>can overfit one season</td>
 </tr>
 </tbody>
 </table>
-<p>The ranker is trained on the validation split (history to Jun 30, targets Jul–Sep) and applied unchanged to the test split (history to Sep 30, targets Oct–Dec). So it's tested in a different season than it was trained in. A feature that only helps in summer won't transfer.</p>
+<p>The ranker is trained on validation (summer) and tested unchanged on test (autumn), so a summer-only feature won't transfer.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=41fc42ec">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75c2c090">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.3-Code:-item-level-signals,-popularity,-recency,-co-occurrence-(slide-11)">3.3 Code: item-level signals, popularity, recency, co-occurrence (slide 11)<a class="anchor-link" href="#3.3-Code:-item-level-signals,-popularity,-recency,-co-occurrence-(slide-11)">¶</a></h3>
+<h3 id="3.3-Code:-popularity,-recency,-co-occurrence-(slide-11)">3.3 Code: popularity, recency, co-occurrence (slide 11)<a class="anchor-link" href="#3.3-Code:-popularity,-recency,-co-occurrence-(slide-11)">¶</a></h3>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=243d1602">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=78bcf78b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8887,7 +8839,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>co-occurrence matrix (5773, 5773), 133 MB, built in 0.3s
+<pre>co-occurrence matrix (5773, 5773), 133 MB, built in 0.8s
 Most popular overall vs. most popular in the 30 days before the test cutoff:
 </pre>
 </div>
@@ -8984,34 +8936,33 @@ Most popular overall vs. most popular in the 30 days before the test cutoff:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d7394b2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd53e628">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The lists overlap at the top (fence lizards and California buckwheat are seen all year), but they diverge quickly: spring-flowering bush monkeyflower (<em>Diplacus puniceus</em>) falls from 612 observers to 17 in September, while autumn-flowering coastal goldenbush (<em>Isocoma menziesii</em>), mantises and figeater beetles move to the top.</p>
+<p>Spring flowers like bush monkeyflower drop out of September's list; autumn bloomers, mantises and figeater beetles move in.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=da93ee30">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5e27cfc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.4-Code:-user-%C3%97-species-scores,-similarity,-place,-group-(slide-11)">3.4 Code: user × species scores, similarity, place, group (slide 11)<a class="anchor-link" href="#3.4-Code:-user-%C3%97-species-scores,-similarity,-place,-group-(slide-11)">¶</a></h3><p>All scores are computed for a batch of users at once (<code>rows</code>), as dense user × species arrays.</p>
-<ul>
-<li><strong>Cosine:</strong> $\sum_{j \in I_u} \frac{C_{ij}}{\sqrt{n_i n_j}}$, one sparse-dense product.</li>
-<li><strong>Jaccard:</strong> $\max_{j \in I_u} \frac{C_{ij}}{n_i + n_j - C_{ij}}$.</li>
-<li><strong>Geo (local popularity):</strong> $\sum_c p_u(c) \log(1 + n_{c,i})$, where $p_u(c)$ is the share of the user's history in grid cell $c$ and $n_{c,i}$ the number of observers of species $i$ in that cell.</li>
-<li><strong>Group affinity:</strong> share of the user's history in species $i$'s iconic group.</li>
+<h3 id="3.4-Code:-similarity,-location,-group-scores-(slide-11)">3.4 Code: similarity, location, group scores (slide 11)<a class="anchor-link" href="#3.4-Code:-similarity,-location,-group-scores-(slide-11)">¶</a></h3><ul>
+<li>Cosine: $\sum_{j \in I_u} C_{ij} / \sqrt{n_i n_j}$</li>
+<li>Jaccard: $\max_{j \in I_u} C_{ij} / (n_i + n_j - C_{ij})$</li>
+<li>Location: $\sum_c p_u(c) \log(1 + n_{c,i})$, local popularity weighted by where the user goes</li>
+<li>Group: the user's share of history in species $i$'s group</li>
 </ul>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cae008ac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6074f138">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9058,17 +9009,17 @@ Most popular overall vs. most popular in the 30 days before the test cutoff:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b0db87c3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1f67ece">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.5-Code:-BPR,-Bayesian-Personalized-Ranking-(slide-11)">3.5 Code: BPR, Bayesian Personalized Ranking (slide 11)<a class="anchor-link" href="#3.5-Code:-BPR,-Bayesian-Personalized-Ranking-(slide-11)">¶</a></h3><p>$s(u,i) = \beta_i + \gamma_u \cdot \gamma_i$, trained to maximise $\sum \log \sigma(s(u,i) - s(u,j))$ over sampled triples (user, observed species $i$, unobserved species $j$), with L2 regularisation. Implemented in NumPy with mini-batch SGD (32 factors; 500k sampled triples per epoch). The number of epochs is chosen on the validation split by validation AUC, then the model is retrained on the test-split history for that many epochs.</p>
+<h3 id="3.5-Code:-BPR-(slide-11)">3.5 Code: BPR (slide 11)<a class="anchor-link" href="#3.5-Code:-BPR-(slide-11)">¶</a></h3><p>NumPy mini-batch SGD on $\log \sigma(s(u,i) - s(u,j))$ with L2; 32 factors, 500k sampled triples per epoch. Epochs are picked by validation AUC.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a2183895">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=312a7e64">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9112,17 +9063,17 @@ Most popular overall vs. most popular in the 30 days before the test cutoff:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36183820">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ecbcee3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.6-Code:-the-evaluation-protocol-(slide-14)">3.6 Code: the evaluation protocol (slide 14)<a class="anchor-link" href="#3.6-Code:-the-evaluation-protocol-(slide-14)">¶</a></h3><p>Defined here because BPR uses it for early stopping. Every unobserved species is a candidate (no sampled negatives, which can distort metrics). Already-observed species are removed from the ranking; ties in AUC count half.</p>
+<h3 id="3.6-Code:-evaluation-protocol-(slide-14)">3.6 Code: evaluation protocol (slide 14)<a class="anchor-link" href="#3.6-Code:-evaluation-protocol-(slide-14)">¶</a></h3><p>Full ranking over every unrecorded species (no sampled negatives); already-seen species removed; AUC ties count half.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b8da5305">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8378afed">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9154,7 +9105,7 @@ Most popular overall vs. most popular in the 30 days before the test cutoff:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6a64b676">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d498c341">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9184,7 +9135,7 @@ Most popular overall vs. most popular in the 30 days before the test cutoff:
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>BPR: best validation AUC 0.8698 at epoch 10; both fits in 28s
+<pre>BPR: best validation AUC 0.8698 at epoch 10; both fits in 29s
 </pre>
 </div>
 </div>
@@ -9197,25 +9148,24 @@ Most popular overall vs. most popular in the 30 days before the test cutoff:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c8f8e2d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b39da53">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Validation AUC peaks after about 10 epochs and then declines as the model overfits the sparse history, so early stopping matters.</p>
+<p>Validation AUC peaks at epoch 10, then BPR overfits.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d13d106">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a7bf5cb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.7-My-model:-logistic-regression-ranker-(slide-12)">3.7 My model: logistic-regression ranker (slide 12)<a class="anchor-link" href="#3.7-My-model:-logistic-regression-ranker-(slide-12)">¶</a></h3><p>Features for each (user, species) pair, all computed from the history only:</p>
-<table>
+<h3 id="3.7-My-model:-logistic-regression-ranker-(slide-12)">3.7 My model: logistic-regression ranker (slide 12)<a class="anchor-link" href="#3.7-My-model:-logistic-regression-ranker-(slide-12)">¶</a></h3><table>
 <thead>
 <tr>
 <th>Group</th>
@@ -9225,27 +9175,27 @@ Most popular overall vs. most popular in the 30 days before the test cutoff:
 <tbody>
 <tr>
 <td>CF</td>
-<td>log popularity, cosine, max Jaccard, BPR score</td>
+<td>log popularity, cosine, Jaccard, BPR</td>
 </tr>
 <tr>
 <td>+ Recency</td>
-<td>log recent popularity (last 30 days); trend = log recent − log overall popularity</td>
+<td>log recent popularity; trend = log recent − log overall</td>
 </tr>
 <tr>
-<td>+ Geo</td>
-<td>local popularity in the user's grid cells</td>
+<td>+ Location</td>
+<td>local popularity in the user's cells</td>
 </tr>
 <tr>
 <td>+ Group</td>
-<td>user's share of observations in the species' iconic group</td>
+<td>user's share in the species' group</td>
 </tr>
 </tbody>
 </table>
-<p>Training data comes from the validation split: for every evaluated validation user, all their new species in Jul to Sep are positives, and 30 random unobserved species are negatives. Features are standardised, then a scikit-learn <code>LogisticRegression</code> is fit. At test time the same weights score every unobserved species for every test user.</p>
+<p>Training (validation split): each user's new Jul–Sep species are positives, 30 random unseen species are negatives. Standardised features → <code>LogisticRegression</code>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a63fa18c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a32b2638">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9315,7 +9265,7 @@ Most popular overall vs. most popular in the 30 days before the test cutoff:
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>features for 1,777 validation and 1,781 test users in 2.8s
+<pre>features for 1,777 validation and 1,781 test users in 3.5s
 ranker training set: 71,241 pairs, 25.2% positive
 </pre>
 </div>
@@ -9419,39 +9369,33 @@ ranker training set: 71,241 pairs, 25.2% positive
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0731e9bc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=37f80b30">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Once recency is in, the weights on recent popularity and trend are large and overall popularity's weight drops to almost nothing. BPR and cosine keep large weights, so the personal signals still matter. Geo and group get small weights, a first hint that CF already covers most of what they offer.</p>
+<p>With recency in, overall popularity's weight drops to ~0; BPR and cosine keep large weights; location and group barely register.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40903b15">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=db6f7575">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.8-Second-prediction:-the-%22Discover%22-list-(slide-13)">3.8 Second prediction: the "Discover" list (slide 13)<a class="anchor-link" href="#3.8-Second-prediction:-the-%22Discover%22-list-(slide-13)">¶</a></h3><p>Goal: for each user, 5 species they could find near them now, would plausibly care about, and are probably missing. Input is the user's history plus everyone's history before the cutoff; output is 5 species. Three parts, all computed from the history only:</p>
-<ol>
-<li><strong>Available (filter):</strong> recorded by anyone in a grid cell the user visits, <em>and</em> recorded somewhere in the county in the last 30 days (in season).</li>
-<li><strong>Overlooked (filter):</strong> at least 10% of heavy observers recorded it, and casual observers are at least $e^3 \approx 20\times$ less likely to: $\text{overlooked}(i) = \log \frac{\text{share of heavy observers who logged } i}{\text{share of casual observers who logged } i} \ge 3$.</li>
-<li><strong>Interest (ranking):</strong> item-cosine similarity to the user's history (§3.4). Each suggestion comes with "because you logged X", the most Jaccard-similar species the user has recorded.</li>
+<h3 id="3.8-Second-prediction:-Discover-(slide-13)">3.8 Second prediction: Discover (slide 13)<a class="anchor-link" href="#3.8-Second-prediction:-Discover-(slide-13)">¶</a></h3><ol>
+<li><strong>Available:</strong> recorded in a cell the user visits, and in the county in the last 30 days.</li>
+<li><strong>Overlooked:</strong> logged by ≥10% of heavy observers, and casual observers are ≥20× less likely to log it: $\log(\text{heavy share} / \text{casual share}) \ge 3$.</li>
+<li><strong>Ranked</strong> by item-cosine similarity to the user's history, with "because you logged X".</li>
 </ol>
-<p>Design choices:</p>
-<ul>
-<li>I filter on overlookedness instead of blending it into the score. I tried blends of similarity and overlookedness (per-user rank percentiles, overlooked weight 0.25, 0.5 and 0.75), and all of them did worse than the filter on recall and relevance (§4.7). A high overlooked score on its own pulls in species unrelated to the user.</li>
-<li>I order by similarity instead of the predictive ranker. The ranker knows season and popularity, so it predicts logging better; similarity reflects taste, can explain itself, and spreads suggestions over more species. §4.7 compares the two.</li>
-<li>"Overlooked" is a proxy based on heavy vs. casual observers, not an independent survey. Some species may be logged by heavy users because of targeted surveys (bioblitzes) rather than because they're common. Requiring 10% of heavy observers limits this.</li>
-</ul>
+<p>Blending similarity and overlookedness into one score (three weightings) did worse than filtering on recall and relevance (§4.7). I rank by similarity rather than the predictive ranker because it reflects taste and explains itself; §4.7 compares both. "Overlooked" is a proxy from heavy vs. casual observers, not a survey.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b9c8e0eb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=822e8fc0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9517,35 +9461,33 @@ ranker training set: 71,241 pairs, 25.2% positive
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cf29ddf1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b5b82d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Evaluation-(slides-14%E2%80%9319)">4. Evaluation (slides 14–19)<a class="anchor-link" href="#4.-Evaluation-(slides-14%E2%80%9319)">¶</a></h2><p><em>Rubric 4: metrics, baselines, results, evaluation code.</em></p>
-<h3 id="4.1-Why-these-metrics-(slide-14)">4.1 Why these metrics (slide 14)<a class="anchor-link" href="#4.1-Why-these-metrics-(slide-14)">¶</a></h3><ul>
-<li>Recall@10, Hit@10 and NDCG@10 match how the list is used: someone reads a short list of species to look for. NDCG also rewards putting hits first.</li>
-<li>AUC covers the whole ranking and is the standard metric in BPR work, so I report it too. With thousands of candidates it's dominated by easy comparisons against obscure species, so models with very different top 10s can have similar AUC.</li>
-<li>Accuracy and MSE don't work here: predicting "won't record" for every species is over 99.9% accurate and recommends nothing.</li>
-<li>I rank all ~5,800 species instead of sampling 100 negatives. Sampled metrics can change the ordering of models, and the full ranking only takes seconds.</li>
-<li>I split forward in time instead of leave-one-out. Leave-one-out hides a random past observation, so the model can use information from after the hidden sighting. A forward split matches how the recommender would actually be used. §4.3 tests this directly.</li>
+<h2 id="4.-Evaluation-(slides-14%E2%80%9319)">4. Evaluation (slides 14–19)<a class="anchor-link" href="#4.-Evaluation-(slides-14%E2%80%9319)">¶</a></h2><h3 id="4.1-Why-these-metrics-(slide-14)">4.1 Why these metrics (slide 14)<a class="anchor-link" href="#4.1-Why-these-metrics-(slide-14)">¶</a></h3><ul>
+<li>Recall/Hit/NDCG@10 match how a short list gets used.</li>
+<li>AUC is standard for BPR but dominated by easy comparisons against obscure species, so it hides differences in the top 10.</li>
+<li>Accuracy is useless: predicting nothing is 99.9% accurate.</li>
+<li>Full ranking, no sampled negatives; forward-in-time split (tested in §4.3).</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33ec1d13">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7f573b5f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.2-Results:-baselines-vs.-my-models,-test-split-Oct%E2%80%93Dec-2024-(slide-15)">4.2 Results: baselines vs. my models, test split Oct–Dec 2024 (slide 15)<a class="anchor-link" href="#4.2-Results:-baselines-vs.-my-models,-test-split-Oct%E2%80%93Dec-2024-(slide-15)">¶</a></h3>
+<h3 id="4.2-Results:-test-split,-Oct%E2%80%93Dec-2024-(slide-15)">4.2 Results: test split, Oct–Dec 2024 (slide 15)<a class="anchor-link" href="#4.2-Results:-test-split,-Oct%E2%80%93Dec-2024-(slide-15)">¶</a></h3>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=35553ed0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1b4791c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9712,7 +9654,7 @@ ranker training set: 71,241 pairs, 25.2% positive
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=270a6b38">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da937178">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9759,34 +9701,28 @@ ranker training set: 71,241 pairs, 25.2% positive
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfbaa322">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=272bc539">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Recent popularity isn't personal at all, but it ties BPR on Recall@10 (.076 vs .074) and beats the similarity models and overall popularity, so season is a big part of the signal. BPR has the best AUC and Hit@10 among the baselines; it ranks the whole list well but doesn't know what's in season. Overall popularity has a higher AUC than recent popularity and a much worse top 10, which is the AUC problem from §4.1.</p>
-<p>The LR ranker gets .117, 1.5× the best baseline and 2.8× overall popularity. Most of the gain comes from adding recency to the CF features (§4.4). GBM does worse than the linear ranker on the top-10 metrics. With 8 features and a summer-to-autumn shift between training and test, the extra flexibility seems to overfit the training season.</p>
+<p>Recent popularity ties BPR on Recall@10 (.076 vs .074) without being personal, so season matters a lot. Popularity has a higher AUC than recent popularity but a much worse top 10. <strong>The LR ranker gets .117: 1.5× the best baseline, 2.8× popularity.</strong> GBM is worse than the linear ranker.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b5ef73c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=56d48af9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.3-Does-the-split-matter?-Leave-one-out-vs.-forward-in-time-(slide-16)">4.3 Does the split matter? Leave-one-out vs. forward in time (slide 16)<a class="anchor-link" href="#4.3-Does-the-split-matter?-Leave-one-out-vs.-forward-in-time-(slide-16)">¶</a></h3><p>§4.1 claims leave-one-out (LOO) would give misleading numbers. Here I test that claim. I take the test users from §4.2 who have at least 5 species before Oct 1 (1,542 of 1,781) and, for each, hide one random species: every observation of it, and only species someone else also recorded, so it is a candidate. The models then rank it against all other unobserved species, scored with the same <code>evaluate</code>. Two LOO versions:</p>
-<ul>
-<li>LOO, full year: the history is the rest of the user's 2024, including dates after the hidden sighting. There is no cutoff, so "recent popularity" counts the last 30 days of the year (Dec 2–31).</li>
-<li>LOO, Jan–Sep history: the same, using only data before Oct 1. The models see as much data as in the temporal test, and recent popularity is the same September count as in §4.2.</li>
-</ul>
-<p>LOO gives each user one target, and the temporal split gives a median of three. To compare like with like I also score the temporal split with one random Oct–Dec target per user ("Temporal, 1 target"); that is the column to compare LOO against. BPR is retrained on each LOO history for the number of epochs chosen in §3.5. The LR ranker keeps the weights it learned on the validation split.</p>
+<h3 id="4.3-Does-the-split-matter?-Leave-one-out-vs.-forward-in-time-(slide-16)">4.3 Does the split matter? Leave-one-out vs. forward in time (slide 16)<a class="anchor-link" href="#4.3-Does-the-split-matter?-Leave-one-out-vs.-forward-in-time-(slide-16)">¶</a></h3><p>Same 1,542 test users (≥5 species before Oct 1). LOO hides one random species per user; history is everything else, including later dates. The temporal column uses one random Oct–Dec target per user so the two are comparable. BPR is retrained on each LOO history; the LR ranker keeps its weights.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c2b172a7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7bb839ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9855,13 +9791,13 @@ ranker training set: 71,241 pairs, 25.2% positive
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>1,542 users; LOO candidates: 6,025 species (full year), 5,773 (Jan-Sep) · 23s
+<pre>1,542 users; LOO candidates: 6,025 species (full year), 5,773 (Jan-Sep) · 20s
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3196bf0a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e7f331f9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9992,14 +9928,14 @@ LOO (full year) minus temporal (1 target), same users:
   Recent popularity    -0.007 [-0.023, +0.009]
   Item cosine          +0.069 [+0.051, +0.086]
   BPR-MF               +0.078 [+0.058, +0.099]
+  LR: + Group (all)    +0.042 [+0.022, +0.063]
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>  LR: + Group (all)    +0.042 [+0.022, +0.063]
-Recent popularity minus Popularity:  temporal +0.034 [+0.022, +0.045] · LOO Jan-Sep -0.004 [-0.017, +0.008] · LOO full year -0.006 [-0.020, +0.008]
+<pre>Recent popularity minus Popularity:  temporal +0.034 [+0.022, +0.045] · LOO Jan-Sep -0.004 [-0.017, +0.008] · LOO full year -0.006 [-0.020, +0.008]
 LR: + Group (all) minus BPR-MF:  temporal +0.029 [+0.016, +0.042] · LOO Jan-Sep -0.005 [-0.022, +0.013] · LOO full year -0.007 [-0.025, +0.010]
 </pre>
 </div>
@@ -10007,19 +9943,17 @@ LR: + Group (all) minus BPR-MF:  temporal +0.029 [+0.016, +0.042] · LOO Jan-Sep
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34ce6a11">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0aae4495">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Under LOO every model except recent popularity looks much better. Against the one-target temporal column, BPR goes from .058 to .136 and item cosine from .045 to .113, both more than double. Popularity goes from .030 to .063 and the LR ranker from .088 to .129. Recent popularity is the exception: .064 vs .057, and the paired difference (−.007, CI [−.023, +.009]) is indistinguishable from zero.</p>
-<p>The ordering of models changes too. Forward in time, the LR ranker is first and recent popularity second. Under LOO, BPR is first and recent popularity is last. The two comparisons that §4.2 and §4.4 rest on both disappear: recent popularity's lead over popularity (+.034 [+.022, +.045] forward in time) becomes −.006 [−.020, +.008], and the ranker's lead over BPR (+.029 [+.016, +.042]) becomes −.007 [−.025, +.010]. If I had evaluated with LOO, I would have concluded that recency doesn't help and that the ranker is no better than BPR.</p>
-<p>LOO with Jan–Sep history gives almost the same numbers as LOO on the full year, so the extra three months of data don't explain the inflation. What matters is which species is the target and what the history contains around it.</p>
+<p>Under LOO, BPR (.058 → .136) and cosine (.045 → .113) more than double, and recent popularity goes from 2nd to last. Recency's lead over popularity and the ranker's lead over BPR both vanish (CIs include 0). With LOO I'd have concluded the opposite of §4.2.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=db0fb001">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7dc39a17">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10135,35 +10069,28 @@ LR: + Group (all) minus BPR-MF:  temporal +0.029 [+0.016, +0.042] · LOO Jan-Sep
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c284a7b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a40d0ae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Why the numbers move:</p>
-<ul>
-<li>The hidden species is usually from an earlier season. Only 19% of LOO targets were first seen in Oct–Dec; the rest come from any point in the year, most often spring. Recent popularity measures December, so for most targets it points at the wrong season. It only beats overall popularity for the Oct–Dec targets (.085 vs .044). Under the temporal split every target is in the coming season, which is exactly what recency is built for.</li>
-<li>The history contains the future. For the median user, 44% of the history LOO keeps is dated after the hidden sighting, and 91% of users have some. The co-occurrence counts and BPR factors are learned partly from what the user and everyone else recorded later. BPR does best when the hidden species was seen early in the year (.168 for Jan–Mar targets vs .109 for Oct–Dec), when the most later history surrounds it. Users who logged something in January and kept going all year are also more active, so part of this slope is activity, not leakage.</li>
-<li>LOO targets are also more common species. The median hidden species has 160 observers over the year, against 132 for the temporal targets, which is why overall popularity doubles under LOO.</li>
-</ul>
-<p>LOO measures how well a model fills a gap in a year it has already seen, and CF is good at that. My task is predicting what someone records next, where the season matters, so I keep the forward split.</p>
-<p><strong>Caveats.</strong> One random hidden species per user, from one seed. The ranker's weights were learned forward in time and put weight on recency, so its LOO number is not what a ranker trained under LOO would get; the baselines don't have this issue. The two LOO versions hide different species for the same user.</p>
+<p>Why: only 19% of LOO targets are from Oct–Dec, so December recency points at the wrong season; for the median user 44% of the kept history comes after the hidden sighting (leakage); and LOO targets are more common species (160 vs 132 observers). Caveat: one seed, and the ranker's weights were learned forward in time.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8362b18f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10bd5283">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.4-Does-each-feature-group-help?-Paired-bootstrap-(slide-17)">4.4 Does each feature group help? Paired bootstrap (slide 17)<a class="anchor-link" href="#4.4-Does-each-feature-group-help?-Paired-bootstrap-(slide-17)">¶</a></h3><p>Each step is compared to the previous one on the same users, by resampling users and recomputing the mean difference. A step is "reliable" if the 95% CI excludes zero.</p>
+<h3 id="4.4-Does-each-feature-group-help?-(slide-17)">4.4 Does each feature group help? (slide 17)<a class="anchor-link" href="#4.4-Does-each-feature-group-help?-(slide-17)">¶</a></h3><p>Each step vs. the previous one on the same users; reliable if the 95% CI excludes 0.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3b9825f3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=caceb885">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10278,29 +10205,28 @@ LR: + Group (all) minus BPR-MF:  temporal +0.029 [+0.016, +0.042] · LOO Jan-Sep
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17ac6d1d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6b0d5792">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Combining the CF signals beats BPR alone, and adding recency is the largest and most reliable gain. Geo adds nothing measurable; group affinity adds a small but reliable +.004. Where users go and what they specialise in is already encoded in which species they've seen, so cosine and BPR pick it up. Local popularity is a decent model on its own (§4.2) but redundant once CF is in.</p>
-<p>GBM is reliably worse than the linear ranker. Hard negatives hurt badly: when half the negatives are in-season species, the ranker learns to push against recent popularity, but most targets are in-season species. Random negatives match the test distribution better.</p>
+<p>Recency is the largest reliable gain. Location adds nothing (CF already knows where users go); group adds a small +.004. GBM and hard negatives are both reliably worse; hard negatives teach the ranker to push down in-season species, but most targets are in season.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4eeee6da">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e5c380ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.5-Is-the-seasonal-effect-real,-or-a-quirk-of-one-split?-(slide-18)">4.5 Is the seasonal effect real, or a quirk of one split? (slide 18)<a class="anchor-link" href="#4.5-Is-the-seasonal-effect-real,-or-a-quirk-of-one-split?-(slide-18)">¶</a></h3><p>I repeat the main comparison with a different cutoff for every month: history to the start of month <em>m</em>, targets in month <em>m</em>. The ranker weights stay those learned on the validation split; only the inputs change.</p>
+<h3 id="4.5-Every-monthly-cutoff-(slide-18)">4.5 Every monthly cutoff (slide 18)<a class="anchor-link" href="#4.5-Every-monthly-cutoff-(slide-18)">¶</a></h3><p>History up to the start of each month, targets in that month; ranker weights fixed.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=969184bb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=919c5ed6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10471,28 +10397,28 @@ LR: + Group (all) minus BPR-MF:  temporal +0.029 [+0.016, +0.042] · LOO Jan-Sep
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46a87cb7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a817c9e0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Jul–Sep are the ranker's own training targets (<code>ranker_in_sample</code>), so only the other six months are a fair test of it; the baselines are fair in every month. The LR ranker is the best model in all nine months, though in April it only just beats BPR (.117 vs .114). Recent popularity beats overall popularity from May on; in April, with only January–March as history, overall popularity is slightly ahead. BPR is strongest early in the year and fades through the summer, while recency stays steady, which is why combining them helps.</p>
+<p>Jul–Sep are the ranker's training targets, so the other six months are the fair test. The ranker is best every month (in April barely: .117 vs BPR .114). BPR fades through summer; recency stays steady.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e479f9af">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=180893b1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.6-Robustness:-activity-level-and-personalisation-(slide-18)">4.6 Robustness: activity level and personalisation (slide 18)<a class="anchor-link" href="#4.6-Robustness:-activity-level-and-personalisation-(slide-18)">¶</a></h3>
+<h3 id="4.6-Activity-level-and-shuffle-test-(slide-18)">4.6 Activity level and shuffle test (slide 18)<a class="anchor-link" href="#4.6-Activity-level-and-shuffle-test-(slide-18)">¶</a></h3>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9faa919e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fabc1b79">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10674,31 +10600,28 @@ LR: + Group (all) minus BPR-MF:  temporal +0.029 [+0.016, +0.042] · LOO Jan-Sep
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ab89d17b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=faa6b30c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>(a) The ranker is best in every activity bucket, including users with only 3–10 observations (.111 vs .079 for the best baseline). Its lead is largest for the heaviest users, where BPR also gets strong, since latent factors need history.</p>
-<p>(b) Scored against someone else's targets, recent popularity drops only 17% because it isn't personal. Cosine, BPR and the ranker drop 57–76%, so most of their accuracy comes from knowing that user.</p>
+<p>The ranker is best at every activity level (3–10 observations: .111 vs .079). Scored against another user's targets, recent popularity drops 17% and the personal models drop 57–76%, so their accuracy comes from knowing the user.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e5ee4e02">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ceee0343">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.7-Evaluating-the-Discover-list-(slide-19)">4.7 Evaluating the Discover list (slide 19)<a class="anchor-link" href="#4.7-Evaluating-the-Discover-list-(slide-19)">¶</a></h3><p>The target is the overlooked species (in the overlooked set) the user newly recorded in Oct–Dec; 1,006 test users recorded at least one. The metric is overlooked Recall@5, which checks that suggestions are realistic for that person and not just obscure. Logging is the only outcome I can observe, so this understates the value of the list: a good suggestion the user never went looking for counts as a miss.</p>
-<p>Beyond accuracy, I measure relevance (share of suggestions in the user's main group), coverage (distinct species suggested across all users) and the median popularity of suggested species, where lower means less popularity bias [6].</p>
-<p>Baselines use the same candidates (available ∩ overlooked, minus anything already in the user's likely-next list): random, most overlooked first, and the predictive LR ranker. I also include similarity without the overlooked filter, without the de-duplication, and three blends.</p>
+<h3 id="4.7-Evaluating-Discover-(slide-19)">4.7 Evaluating Discover (slide 19)<a class="anchor-link" href="#4.7-Evaluating-Discover-(slide-19)">¶</a></h3><p>Target: overlooked species the user newly recorded in Oct–Dec (1,006 users). Metric: overlooked Recall@5, plus relevance (share in the user's main group), coverage (distinct species) and median popularity (lower = less popularity bias [6]). All lists use the same candidates and skip the user's likely-next list.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3d42c68e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c76fdd25">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10868,7 +10791,7 @@ LR: + Group (all) minus BPR-MF:  temporal +0.029 [+0.016, +0.042] · LOO Jan-Sep
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=59758a1c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da1b916a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10900,20 +10823,18 @@ LR: + Group (all) minus BPR-MF:  temporal +0.029 [+0.016, +0.042] · LOO Jan-Sep
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9851df28">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58ff4f57">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Discover gets about 4× the overlooked recall of random or most-overlooked-first, and about three-quarters of its suggestions are in the user's main group, the highest of the overlooked lists. Ordering by overlookedness alone is no better than random and is the least relevant, so matching the user's interests matters.</p>
-<p>The predictive ranker has higher recall (.107 vs .085), since it knows the season and what's popular. Discover is more on-topic (75% vs 59%), covers more species and suggests less popular ones. I chose similarity because the list is meant to show people things they'd care about and tend to miss, but the ranker is the better choice if the only goal is predicting what gets logged.</p>
-<p>Without the overlooked filter, similarity suggests mostly popular species and only about half the list is overlooked. The blends lose to the filter on recall and relevance. De-duplicating against the likely-next list lowers Discover's own recall because the likely-next list already contains some overlooked species; across both lists together the user sees more of them (printed above), and nothing is shown twice.</p>
-<p><strong>What one user sees</strong> (an example chosen to illustrate the output, not typical: the first mid-activity user, 30–60 history observations, with 2+ hits in their "likely next" top 10; user ids are not shown):</p>
+<p>Discover gets ~4× random and is the most on-topic overlooked list (75%). Most-overlooked-first is no better than random, so taste matters. The predictive ranker has higher recall (.107 vs .085) but is less on-topic (59%) and more popular. Blends lose to the filter. Both lists together reach .160 overlooked recall.</p>
+<p>Example output (one user chosen for illustration, not typical):</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd2a7682">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26ee2c22">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11121,44 +11042,32 @@ Likely next for you
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d66d095f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4bf2eed3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Related-work-(slides-20%E2%80%9321)">5. Related work (slides 20–21)<a class="anchor-link" href="#5.-Related-work-(slides-20%E2%80%9321)">¶</a></h2><p><em>Rubric 5: prior use of the data, prior approaches, comparison with my results.</em></p>
-<p><strong>This kind of data.</strong> iNaturalist and eBird are mostly used for ecology, where observer behaviour is a bias to correct. Comparisons of the two platforms find that iNaturalist users preferentially record larger, more colourful and rarer birds than systematic eBird checklists do (Stoudt, Goldstein &amp; de Valpine, 2022, <em>PNAS</em> [3]), and iNaturalist observers rarely record the same species twice (Di Cecco et al., 2021, <em>BioScience</em> [7]: the median user made six observations of six different species). In this data, 52–60% of evaluated users' window observations are repeats of species they already had (§3.1), mostly from very active users. The rest are new species, which is what the recommender targets.</p>
-<p><strong>Recommending species to observers.</strong> Wittich et al. (2018, <em>BMC Bioinformatics</em> [8]) rank plant taxa likely to be encountered at a location and date in Germany to shorten identification lists; they find location recovers most observations and a monthly prior mainly improves ranking quality. On their task, this data shows the same pattern (§5.1): location carries most of the signal and the month prior improves the ranking. In my per-user ranker location adds little, because CF already encodes the places a user goes. Xue et al. (2013, <em>HCOMP</em> [12]) recommend <em>sites</em> to eBird birders to steer effort; Wibowo et al. (2017, <em>CitRec workshop</em> [11]) recommend bumblebee-friendly plants from citizen-science data.</p>
-<p><strong>Recommender methods on species data.</strong> Brun et al. (2026, <em>Ecological Monographs</em> [10]) treat sites as users and plant species as items and fill in unreported species with hierarchical Poisson factorisation; they find it matches species distribution models once enough species are recorded at a site. My activity breakdown shows the same thing for users: BPR needs enough history per user to help.</p>
-<p><strong>Methods from the course.</strong> BPR (Rendle et al., 2009, <em>UAI</em> [5]) is my latent-factor baseline; item-to-item similarity is the classic Amazon-style recommender (Linden et al., 2003 [4]). Koren (2009, <em>KDD</em> [9], "Collaborative filtering with temporal dynamics") showed that item popularity drifts over time and that modelling it improves accuracy. My recency features are the simplest version of that idea, and on strongly seasonal data they give the largest single improvement.</p>
-<p><strong>Popularity bias and beyond-accuracy goals.</strong> Collaborative filtering tends to over-recommend popular items. Abdollahpouri, Burke &amp; Mobasher (2017, <em>RecSys</em> [6]) add a regulariser to a learning-to-rank model that trades accuracy for long-tail coverage, and show coverage can improve without a large accuracy loss. The Discover list goes after the same problem with a filter instead of a regulariser and ends up with the same kind of trade-off: lower recall in exchange for more relevant, more varied and less popular suggestions. The difference is that here the bias starts in the data, in what people choose to photograph [3], not only in the model.</p>
-<p><strong>How my numbers compare.</strong> On Wittich et al.'s per-observation task (§5.1), this data gives R@20 45%, MRR 14% and median rank 20, against 18%, 5.7% and 118 in [8], with the same pattern across methods. I couldn't find a published counterpart for per-user next-quarter Recall@10. BPR's AUC here (~0.91) is in the usual implicit-feedback range, and the finding that popularity is strong and time-awareness beats it matches Koren [9].</p>
+<h2 id="5.-Related-work-(slides-20%E2%80%9321)">5. Related work (slides 20–21)<a class="anchor-link" href="#5.-Related-work-(slides-20%E2%80%9321)">¶</a></h2><p><strong>This kind of data.</strong> iNaturalist users over-log large, colourful, rare birds compared with eBird checklists [3], and rarely log a species twice [7]. Here 52–60% of window observations are repeats; the rest are what I predict.</p>
+<p><strong>Recommending species.</strong> Wittich et al. [8] rank plant taxa by location and month for field ID; location does most of the work and time improves ranking. §5.1 reruns their setup here. Xue et al. [12] recommend birding sites; Wibowo et al. [11] recommend bee-friendly plants. Brun et al. [10] fill in unreported species at sites with Poisson factorisation, which needs enough records per site, as BPR needs enough per user here.</p>
+<p><strong>Methods.</strong> BPR [5]; item-to-item CF [4]; Koren [9] showed popularity drifts over time, which my recency features exploit. Abdollahpouri et al. [6] trade accuracy for long-tail coverage with a regulariser; Discover makes the same trade with a filter.</p>
+<p><strong>How my numbers compare.</strong> On Wittich's task (§5.1) this data gives R@20 45% and median rank 20 vs 18% and 118 in [8], with the same pattern. I found no published per-user next-quarter Recall@10. BPR's AUC (~0.91) is in the usual implicit-feedback range.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=28b0f6e5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54d35284">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5.1-Comparing-with-Wittich-et-al.-(2018)-on-this-data-(slide-21)">5.1 Comparing with Wittich et al. (2018) on this data (slide 21)<a class="anchor-link" href="#5.1-Comparing-with-Wittich-et-al.-(2018)-on-this-data-(slide-21)">¶</a></h3><p>§5 compares my results with Wittich et al. [8] only in words. Here I run their task on this data so the numbers can sit side by side.</p>
-<p><strong>Their task.</strong> Given only a location and a date (no observer history), rank 2,771 German plant taxa so that the taxon in a test photo comes out near the top. Occurrence records within a radius of the photo (1 to 20 km) are aggregated per taxon: by count (S1), by count weighted by distance (S2), or by count weighted by how close the record's month is to the query month (S5, a Gaussian with a one-month spread). The queries are 28,226 geotagged Flickr photos, which are independent of the occurrence data. They report list recall R (share of test records whose taxon gets a non-zero score at all), list length LL, recall in the top 20 and top 514 (R20, R514), mean reciprocal rank (MRR, 0 if the taxon is missing) and the median rank M of the taxa that were found ([8], "Evaluation metrics", pp. 6–7).</p>
-<p><strong>My version.</strong></p>
-<ul>
-<li>Queries: every plant observation in Oct–Dec 2024, after dropping the ~5% with obscured coordinates. History: plant observations before Oct 1. Candidates: the 1,943 plant species seen before Oct 1 (theirs: 2,771).</li>
-<li>Grid: 0.005° cells (about 0.26 km², theirs 0.33 km²) and their radii of 0, 1, 5, 10 and 20 km.</li>
-<li>Methods: global popularity (one list for everyone), a global month-weighted list, and S1, S2 and S2+S5 within 5 km. S2+S5 at 5 km is their best setting (Table 3, p. 12).</li>
-<li>Season: my history stops in September, so an Oct–Dec query has no same-month history. I keep their Gaussian but measure month distance around the year, so December's nearest month is January and November is two months from both September and January. Their formula does not wrap; without wrapping my 5 km results change by less than half a point. Because this is a weaker seasonal prior than theirs, I add a second setting: hold out 20% of plant observers for the whole year and use everyone else's records as history, so every test month has same-season data. This is close to their 10-fold cross-validation (Table 4, p. 13), but I split by observer so nobody's own records help rank their own observations.</li>
-<li>Departures from [8]: I score by raw counts within the radius. [8] divides each taxon's count by the number of cells it occupies in the circle (Eqs. 7–11); on my data that lowers R@20 for S2+S5 from 44.9% to 28.0% (printed below). The distance weight in S2 is 1/(1 + km). S2+S5 adds the two scores after dividing each by its maximum for that query, since [8] does not give the weights. Months are calendar months; [8] splits each record across two monthly bins.</li>
-</ul>
-<p>I add R@10, top-10 accuracy, as the bridge to my own Recall@10. Confidence intervals resample observers, because a few heavy observers make a large share of the test observations.</p>
+<h3 id="5.1-Wittich-et-al.-(2018)-on-this-data-(slide-21)">5.1 Wittich et al. (2018) on this data (slide 21)<a class="anchor-link" href="#5.1-Wittich-et-al.-(2018)-on-this-data-(slide-21)">¶</a></h3><p>Their task: given only a location and date, rank plant taxa so the photographed one comes out on top, using records within a radius: by count (S1), distance-weighted (S2), plus a month weighting (S5). They report recall R, list length LL, R@20, MRR and median rank M [8].</p>
+<p>My version: Oct–Dec plant observations as queries, Jan–Sep plant records as history, 1,943 candidate species, their radii. Differences from [8]: raw counts (their per-cell normalisation is printed below), 1/(1+km) distance weight, equal-weight S2+S5, months wrap around the year. A second setting holds out 20% of observers for the whole year so every month has same-season history. I add R@10 as a bridge to my Recall@10. CIs resample observers.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=96a3b10e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=09e6ab31">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11251,7 +11160,7 @@ Likely next for you
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7b5ec4a9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=77e37b39">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11299,7 +11208,7 @@ Likely next for you
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf36a0a1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4e7500b1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11662,19 +11571,13 @@ Likely next for you
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Top 1% of observers make 38% of the Oct-Dec plant test observations. Held-out observers, S2 -&gt; S2+S5 top-10 gain: +0.006 for Mar-May queries (57% of them), +0.033 for the other months; October 0.404 -&gt; 0.476.
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Location + month, 5 km, plants Oct-Dec: top-10 accuracy 0.315 on all test observations, 0.291 on the 55% that are new species for the observer. [8]'s own normalisation (divide by occupied cells) gives R@20 0.280.
+Location + month, 5 km, plants Oct-Dec: top-10 accuracy 0.315 on all test observations, 0.291 on the 55% that are new species for the observer. [8]'s own normalisation (divide by occupied cells) gives R@20 0.280.
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=348fa3c9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=89f3f0c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11709,31 +11612,20 @@ Likely next for you
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=117ca0fd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac45e92d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Where I match [8]</strong></p>
-<ul>
-<li>Location carries most of the signal. Ranking the species recorded within 5 km by count raises top-10 accuracy from 9.4% (global popularity) to 24.8%, +15.4 points (95% CI +11.3 to +20.0), and roughly doubles MRR. A month prior without location adds 5.7 points. Across all taxa the order is the same (6.0% → 16.4% → 21.3%).</li>
-<li>The month prior only reorders the list. As in [8], S5 changes neither R nor LL, but it moves the right species up. S2 → S2+S5 raises MRR from 12.6% to 14.0% here (+1.4 points, CI +0.6 to +2.1), and from 4.6% to 5.7% in [8] (Table 3, 5 km).</li>
-<li>5 km is the best radius for ranking in both. With larger circles the lists get longer and R@20 drops (plot).</li>
-</ul>
-<p><strong>Where I differ, and why</strong></p>
-<ul>
-<li>My ranks are much better: median rank 20 against 118, R@20 45% against 18%, with lists covering 15% of candidates rather than 41%. The closest match is their dense-region experiment (Table 4: R20 38–56%, M 17–33). My point records are about 2.5 times denser per km² than their GBIF records (roughly 128k over 11,700 km² vs 1.6M over 357,000 km²), and my history and queries come from the same platform, so they share trails and habits about what gets photographed. Their Flickr queries were independent of the records. Holding out observers removes people's own records from the history and barely changes the result (R@20 42%), so the shared habits matter more than self-overlap.</li>
-<li>My list recall at 5 km is lower than their combined data (90% vs 94%) because I have no presence–absence atlas. Their GBIF-only run reached 60% (Table 2), so dense iNaturalist records sit between the two.</li>
-<li>Their per-cell normalisation hurts on my data (R@20 28% instead of 45%). Dividing by occupied cells favours species recorded many times at one spot, which suits atlas cells better than opportunistic records.</li>
-<li>Time helps less when same-season history exists. With held-out observers, S2 → S2+S5 adds 1.7 points of top-10 accuracy (CI +1.2 to +2.5), less than half the forward-split gain. Most of the history is the spring bloom, so spring queries gain almost nothing; summer and autumn queries gain most (printed above).</li>
-</ul>
-<p><strong>What this means for my task.</strong> Given the place and month of an observation, the S2+S5 ranking puts the right plant in the top 10 for 31% of observations, and for 29% of those that are new to the observer. My per-user Recall@10 is .117 (§4.2), on a task that is harder in one specific way: [8] is told where the person is standing, while my recommender has to guess where a user will go over three months from the cells they used before. That reconciles the disagreement in §5. Location dominates when the query includes a place, here and in [8], and adds little to my per-user ranker (§4.4), where CF already encodes a user's usual places. A "near you now" mode that re-ranks my list with the user's current location would combine the two.</p>
+<p><strong>Same pattern as [8]:</strong> location does most of the work (top-10 accuracy 9.4% → 24.8%), and the month prior only reorders the list (MRR +1.4 points here, +1.1 in [8]). 5 km is the best radius in both.</p>
+<p><strong>Different:</strong> ranks here are much better (median rank 20 vs 118), close to their dense-region results, because records are ~2.5× denser and queries come from the same platform as the history. Their per-cell normalisation hurts here (R@20 28%).</p>
+<p><strong>For my task:</strong> told the place, top-10 accuracy is 31% (29% for species new to the observer). My per-user task has to guess where the user will go, hence .117. That's also why location adds little to my ranker: CF already knows a user's usual places.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a9c279c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5e590d68">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -11757,18 +11649,18 @@ Likely next for you
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9e0a737">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dad4bd0e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="6.-Conclusions-(slide-22)">6. Conclusions (slide 22)<a class="anchor-link" href="#6.-Conclusions-(slide-22)">¶</a></h2><ul>
-<li>Predicting which new species an observer records next, forward in time: a logistic-regression ranker over CF scores and recency gets Recall@10 of .117 on the test quarter, vs .076 for the best baseline (recent popularity) and .042 for overall popularity. It's the best model in every month and at every activity level, and loses about 60% of its accuracy under the shuffle test, so the gain is personal.</li>
-<li>Recency is the biggest gain. Recent popularity alone ties BPR on Recall@10. Location adds nothing once CF is in the model, and taxonomic group adds a little.</li>
-<li>The Discover list (5 species near you, in season, that careful observers record and casual ones skip, ordered by similarity to your history) gets about 4× the overlooked recall of random or most-overlooked-first and is the most on-topic overlooked list. The predictive ranker gets higher recall on the same candidates but suggests more popular, less relevant species. The list is meant to offset the platform's bias toward conspicuous species; whether it changes what people log would need a live test.</li>
-<li>Negative results: hard negatives hurt badly, and gradient boosting is worse than the linear ranker.</li>
-<li>Limitations: one county and one year, so no same-season-last-year signal; research-grade observations only; "overlooked" is a proxy. With multi-year data, a species' popularity in the same weeks of previous years is the obvious next feature.</li>
+<li><strong>Likely next:</strong> the LR ranker (CF + recency) gets Recall@10 .117 vs .076 for the best baseline, is best every month and at every activity level, and is personal (shuffle test). Recency is the biggest gain; location adds nothing once CF is in.</li>
+<li><strong>Evaluation protocol matters:</strong> leave-one-out reverses the main findings.</li>
+<li><strong>Discover:</strong> ~4× random on overlooked species and the most on-topic list; the predictive ranker has higher recall but more popular, less relevant picks.</li>
+<li><strong>Negative results:</strong> hard negatives and GBM hurt; overlookedness alone is no better than random.</li>
+<li><strong>Limitations:</strong> one county, one year; "overlooked" is a proxy. Next: same-weeks-last-year popularity with multi-year data.</li>
 </ul>
 </div>
 </div>
